@@ -57,13 +57,12 @@ public class CourseController {
 
             if (fileName == null ||
                     !(fileName.endsWith(".png")
-                            || fileName.endsWith(".jpg")
-                            || fileName.endsWith(".jpeg"))) {
+                            || fileName.endsWith(".jpg"))) {
 
                 result.rejectValue(
                         "image",
                         "error.product",
-                        "Chỉ chấp nhận file .png .jpg .jpeg"
+                        "Chỉ chấp nhận file .png .jpg"
                 );
             }
         }
