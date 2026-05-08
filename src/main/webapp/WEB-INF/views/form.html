@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Form</title>
+</head>
+<style>
+    .error {
+        color: red;
+    }
+</style>
+<body>
+    <h2>Form</h2>
+    <form th:action="@{/courses/save}"
+            th:object="${course}"
+            method="post"
+            enctype="multipart/form-data">
+
+        <input type="hidden" th:field="*{id}">
+
+        <div>
+            Name:
+            <input type="text" th:field="*{courseName}">
+            <div class="error" th:errors="*{courseName}"></div>
+        </div>
+
+        <div>
+            Instructor:
+            <input type="text" th:field="*{instructor}">
+            <div class="error" th:errors="*{instructor}"></div>
+        </div>
+
+        <div>
+            Duration:
+            <input type="number" th:field="*{duration}">
+            <div class="error" th:errors="*{duration}"></div>
+        </div>
+
+        <div>
+            Image:
+            <input type="file" name="file">
+        </div>
+
+        <div  th:if="${course.thumbnail != null}">
+            <img th:src="@{'/uploads/' + ${course.thumbnail}}"
+                 width="120">
+        </div>
+        <div class="error" th:errors="*{thumbnail}"></div>
+
+        <button type="submit">
+            Save
+        </button>
+    </form>
+</body>
+</html>

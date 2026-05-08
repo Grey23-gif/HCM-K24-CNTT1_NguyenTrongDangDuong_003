@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>List</title>
+</head>
+
+<style>
+  .container {
+    width: max-content;
+    display: flex;
+    justify-content: center;
+  }
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+
+<body>
+<div class="container">
+  <div>
+    <h1>Product List</h1>
+
+    <div class="toolbar">
+      <div class="toolbar">
+        <form th:action="@{/courses}" method="get">
+
+          <input type="text"
+                 name="keyword"
+                 th:value="${keyword}"
+                 placeholder="Search">
+
+          <button type="submit">
+            Search
+          </button>
+        </form>
+      </div>
+
+      <a th:href="@{/courses/create}">
+        Add Product
+      </a>
+    </div>
+
+    <table border="1" cellpadding="10">
+
+      <tr>
+        <th>STT</th>
+        <th>NameCourse</th>
+        <th>Instructor</th>
+        <th>Duration</th>
+        <th>Thumbnail</th>
+        <th>Action</th>
+      </tr>
+
+      <tr th:each="c, stt: ${courses}">
+
+
+        <td th:text="${stt.count}"></td>
+
+        <td th:text="${c.courseName}"></td>
+
+        <td th:text="${c.instructor}"></td>
+
+        <td th:text="${c.duration}"></td>
+
+        <td>
+          <img th:if="${c.thumbnail != null}"
+               th:src="@{'/uploads/' + ${c.thumbnail}}"
+               width="100">
+        </td>
+
+        <td>
+          <a th:href="@{'/courses/edit/' + ${c.id}}">
+            Edit
+          </a>
+
+          <a th:href="@{'/courses/delete/' + ${c.id}}"
+             onclick="return confirm('Bạn có muốn xóa không')">
+            Delete
+          </a>
+        </td>
+
+      </tr>
+
+    </table>
+  </div>
+</div>
+
+</body>
+</html>
